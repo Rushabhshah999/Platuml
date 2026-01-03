@@ -1,0 +1,25 @@
+@startuml
+
+actor Admin as Admin
+actor User as User
+usecase (application) as Use
+
+Admin --> (Use)
+User --> (Use)
+
+User -> (Start)
+
+note right of User : test
+
+actor Chef as C
+usecase Cook as cook
+C-> cook
+
+json JSON{
+    "fewf":"fwrfg",
+    "fewf":"fwrfg",
+    "fewf": ["wrfg" , "feefw"]
+}
+
+
+@enduml

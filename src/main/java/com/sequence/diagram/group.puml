@@ -1,0 +1,27 @@
+@startuml
+
+participant Alice
+participant Bob
+participant Log
+
+Alice -> Bob : Authitication Request
+
+alt successful case
+
+        Bob -> Alice : Auth accepted
+else           some kind of failure
+        Bob -> Alice : Auth failure
+
+        group my own label
+                Alice -> Bob : log start
+                loop 1000 times
+                    Alice -> Bob : attack
+                end
+            Alice -> Log : log ends
+        end
+
+else some kind of failure
+            Log -> Alice : repeat
+
+end
+@enduml

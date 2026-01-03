@@ -1,0 +1,26 @@
+@startuml
+class ArrayList implements List
+note left of ArrayList
+   Child
+end note
+class ArrayList extends AbstractList
+
+enum Test1 {
+DAYS
+HOURS
+}
+
+class1 "1" *-- "many"  class4 :Composition (CSN) \n The part cannot \n exist without the whole
+class2 o-- class3 :Aggregation The \n part can exist \n independently of the whole
+
+class Demo {
+ +abc()
+ +id: UUID
+ +email: String
+ -passwordHash: String
+ +login()
+}
+
+annotation Test
+
+@enduml

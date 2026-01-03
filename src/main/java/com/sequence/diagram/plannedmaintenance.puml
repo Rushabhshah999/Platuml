@@ -1,0 +1,48 @@
+@startuml
+autonumber
+title import from file
+actor ThreadPlannedmainteance
+
+participant pmInstance
+database serviceg
+
+note over ThreadPlannedmainteance
+property of file
+end note
+
+ThreadPlannedmainteance -> pmInstance : process()
+
+
+activate pmInstance
+pmInstance -> pmInstance : run()
+activate pmInstance
+pmInstance -> pmInstance : loadplannedmainteance()
+
+note over ThreadPlannedmainteance
+location of file
+end note
+
+activate pmInstance
+
+pmInstance -> serviceg : loadsql
+activate serviceg
+serviceg -> serviceg : load siq4qm mainteance
+note right
+load file
+end note
+serviceg -> serviceg : load flag info
+note right
+load file
+end note
+deactivate serviceg
+
+serviceg  --> pmInstance : endloadsql
+
+
+
+
+deactivate pmInstance
+deactivate pmInstance
+deactivate pmInstance
+
+@enduml
